@@ -1,0 +1,24 @@
+{
+  "name": "BTech CyberSec Lab",
+  "image": "kalilinux/kali-rolling:latest",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "username": "vscode",
+      "userUid": "1000",
+      "userGid": "1000"
+    },
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
+  "postCreateCommand": "sudo apt-get update && DEBIAN_FRONTEND=noninteractive sudo apt-get install -y kali-linux-top10 wireshark burpsuite firefox-esr net-tools iputils-ping",
+  "forwardPorts":,
+  "portsAttributes": {
+    "6080": {
+      "label": "Kali Desktop",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "hostRequirements": {
+    "cpus": 4
+  }
+}
+
